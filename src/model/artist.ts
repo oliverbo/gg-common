@@ -1,5 +1,6 @@
 import type { WebEntity } from "./base";
 import type { Album } from "./album";
+import type { Event } from "./event";
 import type { Post } from "./post";
 import type { ReferenceUrlEntity, SocialEntity } from "./reference";
 import type { Song } from "./song";
@@ -26,6 +27,7 @@ export interface Artist extends WebEntity, SocialEntity, ReferenceUrlEntity {
 /** An artist with the calculated relationships needed by its detail page. */
 export interface ArtistDetails extends Artist {
     albums: Album[];
+    events?: Event[];
     posts: Post[];
     songs: Song[];
 }
