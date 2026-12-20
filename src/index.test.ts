@@ -3,6 +3,7 @@ import {
     Source,
     type Album,
     type ArtistDetails,
+    type EventDetails,
     type Post,
 } from "./index";
 
@@ -51,5 +52,31 @@ describe("public API", () => {
 
         expect(post.artistRefs).toEqual(["artist-one", "artist-two"]);
         expect(legacyPost.artistRef).toBe("artist-one");
+    });
+
+    it("exports event and event photo types", () => {
+        const event: EventDetails = {
+            artistRefs: ["artists/artist-one"],
+            artists: [{ name: "Artist", isComplete: true }],
+            eventDate: new Date("2026-11-05T00:00:00Z"),
+            festival: "Iceland Airwaves 2026",
+            name: "Artist at Harpa",
+            photoCount: 1,
+            photos: [
+                {
+                    artistRef: "artists/artist-one",
+                    createdAt: new Date("2026-11-06T00:00:00Z"),
+                    displayUrl: "https://example.com/display.webp",
+                    eventRef: "events/event-one",
+                    height: 1600,
+                    sortOrder: 0,
+                    thumbUrl: "https://example.com/thumb.webp",
+                    width: 2400,
+                },
+            ],
+        };
+
+        expect(event.photos[0].eventRef).toBe("events/event-one");
+        expect(event.festival).toBe("Iceland Airwaves 2026");
     });
 });
